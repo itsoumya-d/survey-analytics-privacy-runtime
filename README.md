@@ -48,3 +48,11 @@ Run test suite:
 ```bash
 pytest -v
 ```
+
+## How it stays current
+
+- **What is watched**: Every official statutory reference declared in `sources.lock.json` (HHS HIPAA de-identification guidance, ABDM Health Data Management Policy Section 27.2, MeitY DPDP Act 2023, CERT-In directions, and Ireland DPC/CSO/WRC guidance).
+- **When it runs**: Automated daily cron workflow (`.github/workflows/watch.yml`) executes at 04:15 UTC via `scripts/watch.py`, stripping non-semantic tags, computing SHA-256 content digests, and tracking line diffs.
+- **Human approval**: Upstream changes record dated change logs under `watch/<country>/<YYYY-MM-DD>.json` and open an automated GitHub issue alert. The automated workflow never alters regulatory rules or thresholds autonomously—every rule change requires review and verification by an engineer against official gazetted statutory texts.
+- **Runtime freshness verification**: `PrivacyEnforcer` inspects `watch/latest.json` on instantiation and surfaces diagnostic freshness warnings whenever upstream regulatory guidance has changed after the active country pack's certification date.
+
