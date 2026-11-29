@@ -2,6 +2,7 @@ from typing import List, Dict, Optional
 from pathlib import Path
 from src.survey_runtime.models import SurveyResponse, AggregatedCohort
 from src.survey_runtime.packs import load_country_pack
+from src.survey_runtime.watch import check_rule_freshness
 
 
 class PrivacyEnforcer:
@@ -11,10 +12,21 @@ class PrivacyEnforcer:
         self,
         k_threshold: Optional[int] = None,
         country: str = "us",
-        packs_dir: Optional[Path] = None
+        packs_dir: Optional[Path] = None,
+        watch_dir: Optional[Path] = None
     ):
         self.country = country.strip().lower()
         self.pack_data = load_country_pack(self.country, base_dir=packs_dir)
+        self.watch_dir = watch_dir
+
+        # Determine pack certification date and check freshness against watched sources
+        self.pack_date = self.pack_data.get("checked_on") or max(
+            (r.get("checked_on", "2000-01-01") for r in self.pack_data.get("rules", [])),
+            default="2000-01-01"
+        )
+        self.freshness_warnings = check_rule_freshness(
+            self.country, self.pack_date, watch_dir=self.watch_dir
+        )
 
         # Resolve special category k threshold if present in pack
         self.special_category_k = 10
