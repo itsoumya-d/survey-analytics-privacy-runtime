@@ -1,0 +1,30 @@
+{
+  "country": "au",
+  "name": "Australia",
+  "rules": [
+    {
+      "id": "au-oaic-k-anonymity",
+      "metric": "k_anonymity",
+      "threshold": 5,
+      "source_url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/more-guidance/de-identification-and-the-privacy-act",
+      "checked_on": "2026-11-28",
+      "description": "Statutory minimum k-anonymity cell suppression threshold under Privacy Act 1988 (Cth) and OAIC De-identification Guidelines."
+    },
+    {
+      "id": "au-abs-cell-suppression",
+      "metric": "cell_suppression",
+      "threshold": 5,
+      "source_url": "https://www.abs.gov.au/about/data-services/data-confidentiality-guide",
+      "checked_on": "2026-11-28",
+      "description": "Australian Bureau of Statistics (ABS) Statistical Disclosure Control threshold requiring suppression of reporting cells smaller than 5 units."
+    },
+    {
+      "id": "au-oaic-health-sensitive-category",
+      "metric": "special_category_k",
+      "threshold": 10,
+      "source_url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/health-service-providers",
+      "checked_on": "2026-11-28",
+      "description": "OAIC health privacy guidelines under APP 11 requiring suppression floor of 10 respondents for sensitive health and representative demographic categories."
+    }
+  ]
+}

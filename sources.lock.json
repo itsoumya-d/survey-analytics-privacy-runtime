@@ -41,6 +41,24 @@
       "country": "ie",
       "title": "Workplace Relations Commission (WRC Ireland) Data Protection in the Workplace Guidance",
       "retrieved_at": "2026-11-28"
+    },
+    {
+      "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/more-guidance/de-identification-and-the-privacy-act",
+      "country": "au",
+      "title": "OAIC De-identification Guidelines under Privacy Act 1988 (Cth)",
+      "retrieved_at": "2026-11-28"
+    },
+    {
+      "url": "https://www.abs.gov.au/about/data-services/data-confidentiality-guide",
+      "country": "au",
+      "title": "Australian Bureau of Statistics (ABS) Data Confidentiality Guide",
+      "retrieved_at": "2026-11-28"
+    },
+    {
+      "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/health-service-providers",
+      "country": "au",
+      "title": "OAIC Health Service Providers Privacy Guidance (APP 11)",
+      "retrieved_at": "2026-11-28"
     }
   ]
 }

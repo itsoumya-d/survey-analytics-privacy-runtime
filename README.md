@@ -17,6 +17,7 @@ Rules as of 2026-11-28:
 | United States | `us` | 5 | HHS HIPAA Expert Determination | [HHS De-identification Guidance](https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html) |
 | India | `in` | 10 | National Health Authority (ABDM) / MeitY | [ABDM Health Data Management Policy Section 27.2](https://abdm.gov.in/home/ndhm_policy) |
 | Ireland | `ie` | 5 (10 for special category) | Data Protection Commission (DPC) / CSO / WRC | [DPC Guidance on Anonymisation](https://www.dataprotection.ie/en/guidance-landing/anonymisation-and-pseudonymisation) |
+| Australia | `au` | 5 (10 for health/sensitive category) | Office of the Australian Information Commissioner (OAIC) / ABS | [OAIC De-identification Guidance](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/more-guidance/de-identification-and-the-privacy-act) |
 
 *Not legal or tax advice - check the official source.*
 
