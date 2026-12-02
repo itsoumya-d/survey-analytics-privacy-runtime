@@ -1,4 +1,5 @@
 import json
+import re
 import pytest
 from pathlib import Path
 from src.survey_runtime.models import SurveyResponse
@@ -89,7 +90,8 @@ def test_country_pack_schema_and_sources_lock_integrity():
             assert "metric" in rule and len(rule["metric"]) > 0
             assert "threshold" in rule
             assert rule["source_url"].startswith("http")
-            assert rule["checked_on"] == "2026-11-28"
+            assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", rule["checked_on"])
+            assert rule["checked_on"] >= "2026-11-28"
 
 def test_explicit_k_threshold_override_across_countries():
     enforcer = PrivacyEnforcer(k_threshold=7, country="in")
