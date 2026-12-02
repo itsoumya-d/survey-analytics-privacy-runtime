@@ -57,3 +57,34 @@ pytest -v
 - **Human approval**: Upstream changes record dated change logs under `watch/<country>/<YYYY-MM-DD>.json` and open an automated GitHub issue alert. The automated workflow never alters regulatory rules or thresholds autonomously—every rule change requires review and verification by an engineer against official gazetted statutory texts.
 - **Runtime freshness verification**: `PrivacyEnforcer` inspects `watch/latest.json` on instantiation and surfaces diagnostic freshness warnings whenever upstream regulatory guidance has changed after the active country pack's certification date.
 
+## Production Workflow Outcome & ROI Auditor
+
+`src/survey_runtime/workflow_audit.py` evaluates internal automation runs against manual baselines, computes accuracy rates, isolates uncontained failures, calculates net hours and cost savings, and outputs a deterministic promotion verdict (`PROMOTE`, `TUNE`, or `ROLLBACK`).
+
+### Runnable Example
+
+```python
+from src.survey_runtime import (
+    WorkflowBaseline,
+    WorkflowExecutionRecord,
+    WorkflowOutcomeAuditor,
+)
+
+baseline = WorkflowBaseline(
+    workflow_id="ops-invoice-triage",
+    manual_minutes_per_run=15.0,
+    min_accuracy_rate=0.90,
+    max_uncontained_failure_rate=0.05,
+    hourly_cost_usd=60.0,
+)
+auditor = WorkflowOutcomeAuditor(baseline)
+report = auditor.evaluate([
+    WorkflowExecutionRecord("run-1", agent_minutes=1.5, accurate=True, failed=False, contained=True, run_cost_usd=0.25),
+])
+print(report.verdict, report.hours_saved, report.net_savings_usd)
+```
+
+### Limits
+- Computes batch execution economics synchronously from telemetry records and JSON baselines rather than querying external billing APIs directly.
+
+
