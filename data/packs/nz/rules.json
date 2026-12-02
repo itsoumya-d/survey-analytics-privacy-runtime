@@ -1,0 +1,39 @@
+{
+  "country": "nz",
+  "name": "New Zealand",
+  "checked_on": "2026-12-02",
+  "rules": [
+    {
+      "id": "nz-statsnz-cell-suppression-under-6",
+      "metric": "k_anonymity",
+      "threshold": 6,
+      "source_url": "https://www.stats.govt.nz/assets/Methods/Microdata-Output-Guide-2020-v5-Sept22update.pdf",
+      "checked_on": "2026-12-02",
+      "description": "Stats NZ Microdata Output Guide (5th ed.) Rule 4.11.4.1: suppress output counts fewer than 6 (including 0) before applying random rounding to base 3 across Census, meshblock, MOH, MBIE, IRD, MSD, and DIA datasets; raw counts of 4 and 5 must not be rounded to 6."
+    },
+    {
+      "id": "nz-statsnz-median-quantile-k10",
+      "metric": "special_category_k",
+      "threshold": 10,
+      "source_url": "https://www.stats.govt.nz/assets/Methods/Microdata-Output-Guide-2020-v5-Sept22update.pdf",
+      "checked_on": "2026-12-02",
+      "description": "Stats NZ Microdata Output Guide (5th ed.) Rules 4.4.1 and 4.3.4: suppress medians (0.50 quantile) and means of log-transformed variables or growth rates if the unrounded cell count is less than 10."
+    },
+    {
+      "id": "nz-statsnz-social-magnitude-k20",
+      "metric": "social_magnitude_k",
+      "threshold": 20,
+      "source_url": "https://www.stats.govt.nz/assets/Methods/Microdata-Output-Guide-2020-v5-Sept22update.pdf",
+      "checked_on": "2026-12-02",
+      "description": "Stats NZ Microdata Output Guide (5th ed.) Rule 4.3.3: suppress cell totals and means for tabular output containing social information about individuals or households if the unrounded count is less than 20."
+    },
+    {
+      "id": "nz-statsnz-survey-retention-months",
+      "metric": "min_retention_months",
+      "threshold": 12,
+      "source_url": "https://www.stats.govt.nz/help-with-surveys/privacy-security-and-confidentiality-of-survey-data/",
+      "checked_on": "2026-12-02",
+      "description": "Stats NZ Privacy, Security, and Confidentiality of Survey Data: retain collected survey data securely for a minimum of 12 months before destruction review when no longer required."
+    }
+  ]
+}

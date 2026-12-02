@@ -59,6 +59,30 @@
       "country": "au",
       "title": "OAIC Health Service Providers Privacy Guidance (APP 11)",
       "retrieved_at": "2026-11-28"
+    },
+    {
+      "url": "https://www.stats.govt.nz/integrated-data/how-we-keep-integrated-data-safe/",
+      "country": "nz",
+      "title": "Stats NZ Five Safes and Nga Tikanga Paihere Framework",
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "url": "https://www.stats.govt.nz/assets/Methods/Microdata-Output-Guide-2020-v5-Sept22update.pdf",
+      "country": "nz",
+      "title": "Stats NZ Microdata Output Guide (Fifth Edition)",
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "url": "https://www.stats.govt.nz/help-with-surveys/privacy-security-and-confidentiality-of-survey-data/",
+      "country": "nz",
+      "title": "Stats NZ Privacy, Security, and Confidentiality of Survey Data",
+      "retrieved_at": "2026-12-02"
+    },
+    {
+      "url": "https://www.privacy.org.nz/privacy-principles/codes-of-practice/health-information-privacy-code-2020/",
+      "country": "nz",
+      "title": "Office of the Privacy Commissioner NZ - Health Information Privacy Code 2020",
+      "retrieved_at": "2026-12-02"
     }
   ]
 }
