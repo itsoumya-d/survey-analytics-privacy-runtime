@@ -1,0 +1,31 @@
+{
+  "country": "gb",
+  "name": "United Kingdom",
+  "checked_on": "2026-12-03",
+  "rules": [
+    {
+      "id": "gb-ico-k-anonymity",
+      "metric": "k_anonymity",
+      "threshold": 5,
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/case-studies-on-pseudonymisation-and-anonymisation-techniques/case-study-pseudonymising-employee-data-for-recruitment-analytics/",
+      "checked_on": "2026-12-03",
+      "description": "Minimum k-anonymity cell size (k=5) established in the ICO recruitment analytics anonymisation worked example after k=3 permitted individual re-identification."
+    },
+    {
+      "id": "gb-ons-cell-suppression",
+      "metric": "cell_suppression",
+      "threshold": 5,
+      "source_url": "https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/disclosurecontrol/policyonprotectingconfidentialityintablesofbirthanddeathstatistics",
+      "checked_on": "2026-12-03",
+      "description": "ONS statistical disclosure control guidance advising suppression or rounding of small table cell counts below five (< 5)."
+    },
+    {
+      "id": "gb-ons-open-sample-max-pct",
+      "metric": "open_microdata_sample_max_pct",
+      "threshold": 10,
+      "source_url": "https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/disclosurecontrol/policyforsocialsurveymicrodata",
+      "checked_on": "2026-12-03",
+      "description": "GSS/ONS social survey microdata policy advising an upper open-data sample cut-down percentage of around 1% to 10% to limit uniqueness disclosure risk."
+    }
+  ]
+}

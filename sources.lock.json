@@ -83,6 +83,24 @@
       "country": "nz",
       "title": "Office of the Privacy Commissioner NZ - Health Information Privacy Code 2020",
       "retrieved_at": "2026-12-02"
+    },
+    {
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/case-studies-on-pseudonymisation-and-anonymisation-techniques/case-study-pseudonymising-employee-data-for-recruitment-analytics/",
+      "country": "gb",
+      "title": "ICO Case Study - Pseudonymising employee data for recruitment analytics (k=5 vs k=3)",
+      "retrieved_at": "2026-12-03"
+    },
+    {
+      "url": "https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/disclosurecontrol/policyonprotectingconfidentialityintablesofbirthanddeathstatistics",
+      "country": "gb",
+      "title": "ONS Policy on protecting confidentiality in tables (< 5 small-cell suppression)",
+      "retrieved_at": "2026-12-03"
+    },
+    {
+      "url": "https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/disclosurecontrol/policyforsocialsurveymicrodata",
+      "country": "gb",
+      "title": "ONS / GSS Policy for social survey microdata (1-10% open dataset sample)",
+      "retrieved_at": "2026-12-03"
     }
   ]
 }
