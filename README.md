@@ -92,4 +92,10 @@ print(report.verdict, report.hours_saved, report.net_savings_usd)
 ### Limits
 - Computes batch execution economics synchronously from telemetry records and JSON baselines rather than querying external billing APIs directly.
 
+## Integration with `entity-embed-eval`
+
+`survey-analytics-privacy-runtime` pairs with [`entity-embed-eval`](https://github.com/itsoumya-d/entity-embed-eval) (`integrations/survey-analytics-privacy-runtime/`) so country-specific k-anonymity rules block small-cell or unanonymized cohorts before semantic cohort embedding and drift evaluation.
+Run `python3 integrations/survey-analytics-privacy-runtime/example.py` from `entity-embed-eval`: processes the 8-cohort fixture in `0.116s` (`rows_in=8 rows_embedded=3 rows_redacted=2 rows_rejected=3`).
+
+
 
