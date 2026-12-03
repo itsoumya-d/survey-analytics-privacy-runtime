@@ -10,7 +10,7 @@ High-throughput cohort aggregation engine with strict k-anonymity privacy safegu
 
 ## Supported Country Packs
 
-Rules as of 2026-12-02:
+Rules as of 2026-12-03:
 
 | Country | Code | Minimum k Threshold | Regulatory Authority / Standard | Primary Reference |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@ Rules as of 2026-12-02:
 | Ireland | `ie` | 5 (10 for special category) | Data Protection Commission (DPC) / CSO / WRC | [DPC Guidance on Anonymisation](https://www.dataprotection.ie/en/guidance-landing/anonymisation-and-pseudonymisation) |
 | Australia | `au` | 5 (10 for health/sensitive category) | Office of the Australian Information Commissioner (OAIC) / ABS | [OAIC De-identification Guidance](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/more-guidance/de-identification-and-the-privacy-act) |
 | New Zealand | `nz` | 6 (10 for medians/sensitive, 20 for social magnitudes) | Stats NZ / Office of the Privacy Commissioner (Privacy Act 2020 & HIPC 2020) | [Stats NZ Microdata Output Guide (5th ed.)](https://www.stats.govt.nz/assets/Methods/Microdata-Output-Guide-2020-v5-Sept22update.pdf) |
+| United Kingdom | `gb` | 5 (small-cell suppression `< 5`, open sample `1-10%`) | Information Commissioner's Office (ICO) / Office for National Statistics (ONS) | [ICO Anonymisation Case Study](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/case-studies-on-pseudonymisation-and-anonymisation-techniques/case-study-pseudonymising-employee-data-for-recruitment-analytics/) |
 
 Not legal or tax advice - check the official source.
 
@@ -28,6 +29,7 @@ Not legal or tax advice - check the official source.
 - Revenue Commissioners employer payroll reporting anonymization thresholds (waiting on statutory guidance update).
 - New Zealand ACC and NZTA agency-specific suppression under 3 (Stats NZ Microdata Output Guide Rule 4.11.4.2) and random rounding to base 3 across multi-dimensional cross-tabulations (Rule 4.1.3).
 - Business dominance p% cell suppression test (Stats NZ Microdata Output Guide Rule 4.3.2).
+- United Kingdom statutory UK GDPR Article 9 special-category numeric k threshold (uses runtime fallback `special_category_k=10` until an explicit official numeric table is published) and ONS health statistics PDF working-paper rules.
 
 ## Quickstart
 
