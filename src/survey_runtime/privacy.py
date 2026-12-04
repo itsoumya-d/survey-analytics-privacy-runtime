@@ -28,11 +28,14 @@ class PrivacyEnforcer:
             self.country, self.pack_date, watch_dir=self.watch_dir
         )
 
-        # Resolve special category k threshold if present in pack
+        # Resolve special category and internal sharing k thresholds if present in pack
         self.special_category_k = 10
+        self.internal_sharing_k: Optional[int] = None
         for rule in self.pack_data.get("rules", []):
             if rule.get("metric") == "special_category_k":
                 self.special_category_k = int(rule["threshold"])
+            elif rule.get("metric") == "internal_sharing_k":
+                self.internal_sharing_k = int(rule["threshold"])
 
         if k_threshold is not None:
             if k_threshold < 1:
@@ -58,10 +61,21 @@ class PrivacyEnforcer:
         self,
         demographics: Dict[str, str],
         responses: List[SurveyResponse],
-        is_special_category: bool = False
+        is_special_category: bool = False,
+        sharing_scope: str = "external"
     ) -> AggregatedCohort:
+        if sharing_scope not in ("external", "internal"):
+            raise ValueError(
+                f"Invalid sharing_scope: '{sharing_scope}'. Must be 'external' or 'internal'."
+            )
+
         count = len(responses)
-        effective_k = self.special_category_k if is_special_category else self.k_threshold
+        if is_special_category:
+            effective_k = self.special_category_k
+        elif sharing_scope == "internal" and self.internal_sharing_k is not None:
+            effective_k = self.internal_sharing_k
+        else:
+            effective_k = self.k_threshold
 
         if count < effective_k:
             reason = f"Cohort size {count} is below privacy threshold k={effective_k} ({self.country.upper()})"

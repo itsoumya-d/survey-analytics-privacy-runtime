@@ -101,6 +101,24 @@
       "country": "gb",
       "title": "ONS / GSS Policy for social survey microdata (1-10% open dataset sample)",
       "retrieved_at": "2026-12-03"
+    },
+    {
+      "url": "https://www.pdpc.gov.sg/assets/d1fbaa47-1471-4208-bfad-9f4bf33453ad",
+      "country": "sg",
+      "title": "PDPC Advisory Guidelines on the PDPA for Selected Topics (Chapter 3: Anonymisation, k=5 external / k=3 internal)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "url": "https://www.pdpc.gov.sg/assets/f339d33f-63b9-4d92-bbe5-36b92a6e85e1",
+      "country": "sg",
+      "title": "PDPC Guide to Basic Anonymisation (Annex C k=5 taxi worked example, updated 20 Aug 2024)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
+      "country": "sg",
+      "title": "PDPC Data Breach Notification Obligation (500 individuals scale, 3 calendar days)",
+      "retrieved_at": "2026-12-04"
     }
   ]
 }
