@@ -1,0 +1,47 @@
+{
+  "country": "sg",
+  "name": "Singapore",
+  "checked_on": "2026-12-04",
+  "rules": [
+    {
+      "id": "sg-pdpc-external-k-anonymity",
+      "metric": "k_anonymity",
+      "threshold": 5,
+      "source_url": "https://www.pdpc.gov.sg/assets/d1fbaa47-1471-4208-bfad-9f4bf33453ad",
+      "checked_on": "2026-12-04",
+      "description": "PDPC Advisory Guidelines on the PDPA for Selected Topics (Chapter 3 Anonymisation, revised 31 Mar 2022): minimum k-anonymity value of 5 with safeguards for sharing anonymised data with external parties."
+    },
+    {
+      "id": "sg-pdpc-internal-k-anonymity",
+      "metric": "internal_sharing_k",
+      "threshold": 3,
+      "source_url": "https://www.pdpc.gov.sg/assets/d1fbaa47-1471-4208-bfad-9f4bf33453ad",
+      "checked_on": "2026-12-04",
+      "description": "PDPC Advisory Guidelines on the PDPA for Selected Topics (Chapter 3 Anonymisation, revised 31 Mar 2022): minimum k-anonymity value of 3 with internal controls for internal organisational data sharing."
+    },
+    {
+      "id": "sg-pdpc-basic-anon-k5-suppression",
+      "metric": "outlier_record_suppression",
+      "threshold": 5,
+      "source_url": "https://www.pdpc.gov.sg/assets/f339d33f-63b9-4d92-bbe5-36b92a6e85e1",
+      "checked_on": "2026-12-04",
+      "description": "PDPC Guide to Basic Anonymisation (Annex C worked example, updated 20 Aug 2024): taxi ridership dataset generalised to k=5 equivalence classes with failing outliers (e.g. unique Banker record) removed via record suppression."
+    },
+    {
+      "id": "sg-pdpa-breach-significant-scale",
+      "metric": "notifiable_breach_individuals",
+      "threshold": 500,
+      "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
+      "checked_on": "2026-12-04",
+      "description": "PDPA Data Breach Notification Obligation: organisations must notify PDPC when a breach affects 500 or more individuals (significant scale) or is likely to result in significant harm."
+    },
+    {
+      "id": "sg-pdpa-breach-notify-days",
+      "metric": "breach_notification_days",
+      "threshold": 3,
+      "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
+      "checked_on": "2026-12-04",
+      "description": "PDPA Data Breach Notification Obligation: notify PDPC as soon as practicable and no later than 3 calendar days after determining the breach is notifiable."
+    }
+  ]
+}
