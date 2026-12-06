@@ -10,7 +10,7 @@ High-throughput cohort aggregation engine with strict k-anonymity privacy safegu
 
 ## Supported Country Packs
 
-Rules as of 2026-12-04:
+Rules as of 2026-12-06:
 
 | Country | Code | Minimum k Threshold | Regulatory Authority / Standard | Primary Reference |
 |---|---|---|---|---|
@@ -21,6 +21,7 @@ Rules as of 2026-12-04:
 | New Zealand | `nz` | 6 (10 for medians/sensitive, 20 for social magnitudes) | Stats NZ / Office of the Privacy Commissioner (Privacy Act 2020 & HIPC 2020) | [Stats NZ Microdata Output Guide (5th ed.)](https://www.stats.govt.nz/assets/Methods/Microdata-Output-Guide-2020-v5-Sept22update.pdf) |
 | United Kingdom | `gb` | 5 (small-cell suppression `< 5`, open sample `1-10%`) | Information Commissioner's Office (ICO) / Office for National Statistics (ONS) | [ICO Anonymisation Case Study](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/case-studies-on-pseudonymisation-and-anonymisation-techniques/case-study-pseudonymising-employee-data-for-recruitment-analytics/) |
 | Singapore | `sg` | 5 external (3 internal sharing, 500 breach scale / 3 calendar days) | Personal Data Protection Commission (PDPC) | [PDPC Advisory Guidelines on Selected Topics (Ch. 3)](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-the-personal-data-protection-act-for-selected-topics) |
+| Netherlands | `nl` | 10 (20 for medians/quantiles, 90% group disclosure, 50% dominance, 72h AP breach notice) | Statistics Netherlands (CBS) / Autoriteit Persoonsgegevens (AP) | [CBS Microdata Output Guidelines (Jan 2026)](https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf) · [AP Data Breach 72h](https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/this-is-how-you-report-a-data-breach) |
 
 Not legal or tax advice - check the official source.
 
@@ -32,6 +33,7 @@ Not legal or tax advice - check the official source.
 - Business dominance p% cell suppression test (Stats NZ Microdata Output Guide Rule 4.3.2).
 - United Kingdom statutory UK GDPR Article 9 special-category numeric k threshold (uses runtime fallback `special_category_k=10` until an explicit official numeric table is published) and ONS health statistics PDF working-paper rules.
 - Singapore l-diversity and t-closeness numeric bounds (explicitly outside the scope of PDPC Guide to Basic Anonymisation, Annex C footnote 11) and sector-specific MOH NEHR / HCSA statistical disclosure thresholds.
+- Netherlands CBS 10th-decile population threshold (`>= 100` units), OLS regression `>= 10` degrees-of-freedom rule, Kaplan-Meier intermediate difference threshold (`>= 3`), and AP sector-specific retention rules outside statistical cell output.
 
 ## Quickstart
 
@@ -58,6 +60,8 @@ pytest -v
 ```
 
 Singapore PDPC fixed evaluation suite (`pytest -v tests/test_privacy_sg.py`): `3/13` before adding `data/packs/sg/rules.json` -> `13/13` after.
+
+Netherlands CBS & AP fixed evaluation suite (`pytest -v tests/test_privacy_nl.py`): `3/13` before adding `data/packs/nl/rules.json` -> `13/13` after.
 
 ## How it stays current
 

@@ -119,6 +119,18 @@
       "country": "sg",
       "title": "PDPC Data Breach Notification Obligation (500 individuals scale, 3 calendar days)",
       "retrieved_at": "2026-12-04"
+    },
+    {
+      "url": "https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf",
+      "country": "nl",
+      "title": "Statistics Netherlands (CBS) Guidelines for microdata environment output (Jan 2026: k>=10, median>=20, 90% group disclosure, 50% dominance)",
+      "retrieved_at": "2026-12-06"
+    },
+    {
+      "url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/this-is-how-you-report-a-data-breach",
+      "country": "nl",
+      "title": "Autoriteit Persoonsgegevens (AP) Netherlands GDPR/AVG 72-hour data breach notification rule",
+      "retrieved_at": "2026-12-06"
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "country": "nl",
+  "name": "Netherlands",
+  "checked_on": "2026-12-06",
+  "rules": [
+    {
+      "id": "nl-cbs-min-cell-observations",
+      "metric": "k_anonymity",
+      "threshold": 10,
+      "source_url": "https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf",
+      "checked_on": "2026-12-06",
+      "description": "CBS Microdata Output Guidelines (Jan 2026, Section 2a.1): all tabular and similar output must include at least 10 unweighted units underlying any cell or data point presented; values below 10 must be suppressed."
+    },
+    {
+      "id": "nl-cbs-median-special-category-k",
+      "metric": "special_category_k",
+      "threshold": 20,
+      "source_url": "https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf",
+      "checked_on": "2026-12-06",
+      "description": "CBS Microdata Output Guidelines (Jan 2026, Section 2a.1, pp. 5-6): percentile values must lie at least 10 data points from minimum and maximum, requiring a population of 20 or more units for median/sensitive quantile release."
+    },
+    {
+      "id": "nl-cbs-group-disclosure-max-pct",
+      "metric": "group_disclosure_max_pct",
+      "threshold": 90,
+      "source_url": "https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf",
+      "checked_on": "2026-12-06",
+      "description": "CBS Microdata Output Guidelines (Jan 2026, Section 2a.3 & Table 3 worked example): individual frequency table cells must not contain more than 90% of row or column totals to prevent group disclosure."
+    },
+    {
+      "id": "nl-cbs-dominance-max-share-pct",
+      "metric": "dominance_max_contributor_pct",
+      "threshold": 50,
+      "source_url": "https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf",
+      "checked_on": "2026-12-06",
+      "description": "CBS Microdata Output Guidelines (Jan 2026, Section 2a.4 & Tables 4a-4c worked example): in quantitative tables aggregated across organisations, the largest contributor must not exceed 50% of the cell total."
+    },
+    {
+      "id": "nl-ap-gdpr-breach-notify-hours",
+      "metric": "breach_notification_hours",
+      "threshold": 72,
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/this-is-how-you-report-a-data-breach",
+      "checked_on": "2026-12-06",
+      "description": "Autoriteit Persoonsgegevens (AP) AVG/GDPR Breach Notification: organisations must report personal data breaches to AP within 72 hours after becoming aware unless unlikely to pose a risk."
+    }
+  ]
+}
