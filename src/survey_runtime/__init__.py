@@ -11,6 +11,18 @@ from src.survey_runtime.workflow_audit import (
     WorkflowOutcomeReport,
     load_workflow_baseline,
 )
+from src.survey_runtime.hypothesis_router import (
+    EvalBenchmarkSummary,
+    EvidenceItem,
+    EvidenceSourceSpec,
+    HypothesisEvidenceRouter,
+    HypothesisRoutingError,
+    HypothesisTriageReport,
+    RankedHypothesis,
+    ResearchQuestion,
+    SourceTrace,
+    run_routing_eval_benchmark,
+)
 
 __all__ = [
     "PrivacyEnforcer",
@@ -24,4 +36,14 @@ __all__ = [
     "WorkflowOutcomeAuditor",
     "WorkflowOutcomeReport",
     "load_workflow_baseline",
+    "EvalBenchmarkSummary",
+    "EvidenceItem",
+    "EvidenceSourceSpec",
+    "HypothesisEvidenceRouter",
+    "HypothesisRoutingError",
+    "HypothesisTriageReport",
+    "RankedHypothesis",
+    "ResearchQuestion",
+    "SourceTrace",
+    "run_routing_eval_benchmark",
 ]
