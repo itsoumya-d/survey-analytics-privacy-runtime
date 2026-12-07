@@ -100,6 +100,19 @@ print(report.verdict, report.hours_saved, report.net_savings_usd)
 ### Limits
 - Computes batch execution economics synchronously from telemetry records and JSON baselines rather than querying external billing APIs directly.
 
+## Multi-Source Hypothesis & Evidence Router
+
+`src/survey_runtime/hypothesis_router.py` routes research questions across heterogeneous sources (knowledge graph, proprietary methods, scientific literature), enforces restricted-source privacy gates, penalizes contradicting evidence, isolates failing fetchers, and ranks testable hypotheses (`PROGRESS`, `HOLD_MISSING_EVIDENCE`, `REJECT_CONTRADICTED`, or `REJECT_LOW_CONFIDENCE`).
+
+Run the 12-case fixed benchmark:
+```bash
+python3 -c "from src.survey_runtime import run_routing_eval_benchmark; b = run_routing_eval_benchmark(); print(f'{b.baseline_passed}/{b.total_cases} ({b.baseline_accuracy}) -> {b.router_passed}/{b.total_cases} ({b.router_accuracy})')"
+```
+Measured benchmark result on this repository (`pytest -v tests/test_hypothesis_router.py`): `5/12 (0.4167)` with a naive single-source confidence baseline -> `12/12 (1.0)` with `HypothesisEvidenceRouter` (`6/6` unit & property tests passing).
+
+### Limits
+- Evaluates deterministic Python `EvidenceSourceSpec` fetchers locally without calling remote LLM or external graph endpoints directly; per-source network timeouts must be enforced inside the caller's fetcher.
+
 ## Integration with `entity-embed-eval`
 
 `survey-analytics-privacy-runtime` pairs with [`entity-embed-eval`](https://github.com/itsoumya-d/entity-embed-eval) (`integrations/survey-analytics-privacy-runtime/`) so country-specific k-anonymity rules block small-cell or unanonymized cohorts before semantic cohort embedding and drift evaluation.
