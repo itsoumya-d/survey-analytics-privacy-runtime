@@ -23,6 +23,17 @@ from src.survey_runtime.hypothesis_router import (
     SourceTrace,
     run_routing_eval_benchmark,
 )
+from src.survey_runtime.stack_guard import (
+    DetectorSpec,
+    GuardrailBenchmarkSummary,
+    GuardrailEngine,
+    GuardrailReport,
+    InferenceEvent,
+    PolicyRule,
+    StackGuardError,
+    StageEvaluation,
+    run_guardrail_eval_benchmark,
+)
 
 __all__ = [
     "PrivacyEnforcer",
@@ -46,4 +57,13 @@ __all__ = [
     "ResearchQuestion",
     "SourceTrace",
     "run_routing_eval_benchmark",
+    "DetectorSpec",
+    "GuardrailBenchmarkSummary",
+    "GuardrailEngine",
+    "GuardrailReport",
+    "InferenceEvent",
+    "PolicyRule",
+    "StackGuardError",
+    "StageEvaluation",
+    "run_guardrail_eval_benchmark",
 ]
