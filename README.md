@@ -113,6 +113,21 @@ Measured benchmark result on this repository (`pytest -v tests/test_hypothesis_r
 ### Limits
 - Evaluates deterministic Python `EvidenceSourceSpec` fetchers locally without calling remote LLM or external graph endpoints directly; per-source network timeouts must be enforced inside the caller's fetcher.
 
+## Multi-Stage AI Stack Policy & Privacy Guardrails
+
+After this, platform engineers can enforce multi-stage AI safety, cohort k-anonymity, tool allowlists, PII redaction, and latency SLA checks across prompt, retrieval, tool-call, and output events from one Python call or benchmark command.
+
+`src/survey_runtime/stack_guard.py` evaluates ordered `InferenceEvent` traces with declarative `PolicyRule` data, isolates failing custom `DetectorSpec` evaluators, computes trace p95 latency, and preserves monotonic `BLOCK` verdicts across stages.
+
+Run the 12-case fixed safety and privacy benchmark:
+```bash
+python3 -c "from src.survey_runtime import run_guardrail_eval_benchmark; b = run_guardrail_eval_benchmark(); print(f'{b.baseline_passed}/{b.total_cases} ({b.baseline_accuracy}) -> {b.guardrail_passed}/{b.total_cases} ({b.guardrail_accuracy})')"
+```
+Measured benchmark result on this repository (`pytest -v tests/test_stack_guard.py`): `6/12 (0.5)` with a naive input-only substring baseline -> `12/12 (1.0)` with `GuardrailEngine` (`6/6` tests passing).
+
+### Limits
+- Evaluates deterministic Python `PolicyRule` data, regex PII masking, and synchronous `DetectorSpec` hooks locally without calling external moderation APIs or inspecting partial streaming tokens.
+
 ## Integration with `entity-embed-eval`
 
 `survey-analytics-privacy-runtime` pairs with [`entity-embed-eval`](https://github.com/itsoumya-d/entity-embed-eval) (`integrations/survey-analytics-privacy-runtime/`) so country-specific k-anonymity rules block small-cell or unanonymized cohorts before semantic cohort embedding and drift evaluation.
