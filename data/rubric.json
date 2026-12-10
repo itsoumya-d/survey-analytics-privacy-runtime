@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "pass_threshold": 85,
+  "k_minimum": 5,
+  "score_min": 1.0,
+  "score_max": 5.0,
+  "checks": [
+    {"id": "country_format", "weight": 15, "mechanical": true, "description": "Country code is lowercase stripped ISO-2 or 'base'."},
+    {"id": "missing_fields", "weight": 20, "mechanical": true, "description": "Required keys (demographics, respondent_count, is_anonymized, average_scores, redaction_reason, country) exist."},
+    {"id": "score_bounds_and_precision", "weight": 25, "mechanical": true, "description": "All average_scores fall within [score_min, score_max] and <= 2 decimal places."},
+    {"id": "demographics_format", "weight": 15, "mechanical": true, "description": "Demographic keys and values are stripped non-empty strings."},
+    {"id": "k_anonymity_integrity", "weight": 25, "mechanical": false, "description": "Cohort has non-empty demographics, respondent_count >= 0, and is_anonymized=True when count < k_minimum."}
+  ]
+}
