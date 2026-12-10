@@ -133,5 +133,26 @@ Measured benchmark result on this repository (`pytest -v tests/test_stack_guard.
 `survey-analytics-privacy-runtime` pairs with [`entity-embed-eval`](https://github.com/itsoumya-d/entity-embed-eval) (`integrations/survey-analytics-privacy-runtime/`) so country-specific k-anonymity rules block small-cell or unanonymized cohorts before semantic cohort embedding and drift evaluation.
 Run `python3 integrations/survey-analytics-privacy-runtime/example.py` from `entity-embed-eval`: processes the 8-cohort fixture in `0.116s` (`rows_in=8 rows_embedded=3 rows_redacted=2 rows_rejected=3`).
 
+## Verify-and-Repair Loop (`data/rubric.json`)
+
+After this, platform engineers can score cohort outputs against `data/rubric.json` (`0–100`, pass threshold `85`), run up to `3` mechanical repair rounds logged to a JSONL ledger, and escalate non-mechanical privacy faults for human review without guessing:
+
+| Check ID | Weight | Mode | Criteria |
+|---|---:|---|---|
+| `country_format` | 15 | Mechanical | Lowercase stripped country code or `'base'` |
+| `missing_fields` | 20 | Mechanical | Required output keys present and non-null |
+| `score_bounds_and_precision` | 25 | Mechanical | Scores within `[1.0, 5.0]` rounded to `<= 2` decimals |
+| `demographics_format` | 15 | Mechanical | Stripped non-empty demographic keys/values |
+| `k_anonymity_integrity` | 25 | Human-only | Non-empty demographics, `count >= 0`, `is_anonymized=True` when `count < 5` |
+
+```bash
+python3 -c "from src.survey_runtime import run_verify_repair_benchmark; b = run_verify_repair_benchmark(); print(f'rows_in={b.rows_in} rows_out={b.rows_out} rows_rejected={b.rows_rejected} baseline_passed={b.baseline_passed} repaired_passed={b.repaired_passed} human_escalated={b.human_escalated} runtime_ms={b.runtime_ms}')"
+```
+
+Measured before/after on the 10-cohort batch (`pytest -v tests/test_verify_repair.py`): `2/10` passing before repair -> `7/10` passing after repair (`rows_in=10 rows_out=7 rows_rejected=3`, `human_escalated=3`, `runtime_ms=1.969`; e.g., mechanical cohort scores `25 -> 100` in round 1 while non-anonymized sub-k cohort remains `75 -> 75` for human inspection).
+
+### Limits
+- Applies deterministic formatting, missing-default, and numeric-bounds repairs locally without altering `respondent_count`, `is_anonymized`, or raw response rows or dispatching external alerts.
+
 
 

@@ -34,6 +34,18 @@ from src.survey_runtime.stack_guard import (
     StageEvaluation,
     run_guardrail_eval_benchmark,
 )
+from src.survey_runtime.verify_repair import (
+    BatchVerifyRepairSummary,
+    LoopResult,
+    RepairLedgerEntry,
+    VerifyReport,
+    load_rubric,
+    repair_cohort_output,
+    run_verify_repair_benchmark,
+    verify_and_repair_batch,
+    verify_and_repair_loop,
+    verify_cohort_output,
+)
 
 __all__ = [
     "PrivacyEnforcer",
@@ -66,4 +78,14 @@ __all__ = [
     "StackGuardError",
     "StageEvaluation",
     "run_guardrail_eval_benchmark",
+    "BatchVerifyRepairSummary",
+    "LoopResult",
+    "RepairLedgerEntry",
+    "VerifyReport",
+    "load_rubric",
+    "repair_cohort_output",
+    "run_verify_repair_benchmark",
+    "verify_and_repair_batch",
+    "verify_and_repair_loop",
+    "verify_cohort_output",
 ]
