@@ -10,7 +10,7 @@ High-throughput cohort aggregation engine with strict k-anonymity privacy safegu
 
 ## Supported Country Packs
 
-Rules as of 2026-12-06:
+Rules as of 2026-12-11:
 
 | Country | Code | Minimum k Threshold | Regulatory Authority / Standard | Primary Reference |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@ Rules as of 2026-12-06:
 | United Kingdom | `gb` | 5 (small-cell suppression `< 5`, open sample `1-10%`) | Information Commissioner's Office (ICO) / Office for National Statistics (ONS) | [ICO Anonymisation Case Study](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/case-studies-on-pseudonymisation-and-anonymisation-techniques/case-study-pseudonymising-employee-data-for-recruitment-analytics/) |
 | Singapore | `sg` | 5 external (3 internal sharing, 500 breach scale / 3 calendar days) | Personal Data Protection Commission (PDPC) | [PDPC Advisory Guidelines on Selected Topics (Ch. 3)](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-the-personal-data-protection-act-for-selected-topics) |
 | Netherlands | `nl` | 10 (20 for medians/quantiles, 90% group disclosure, 50% dominance, 72h AP breach notice) | Statistics Netherlands (CBS) / Autoriteit Persoonsgegevens (AP) | [CBS Microdata Output Guidelines (Jan 2026)](https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf) · [AP Data Breach 72h](https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/this-is-how-you-report-a-data-breach) |
+| Germany | `de` | 3 (6 for median 50%-quantiles, marginal diff >= 2, 20 staff DPO threshold, 72h breach notice) | Destatis / RDC of the Federal & Länder Statistical Offices / BDSG | [RDC Regulations on Microdata (Jan 2022)](https://www.forschungsdatenzentrum.de/sites/default/files/RDC_regulations-microdata_2022.pdf) · [BStatG § 16](https://www.gesetze-im-internet.de/bstatg_1987/__16.html) · [BDSG § 38](https://www.gesetze-im-internet.de/bdsg_2018/__38.html) |
 
 Not legal or tax advice - check the official source.
 
@@ -34,6 +35,7 @@ Not legal or tax advice - check the official source.
 - United Kingdom statutory UK GDPR Article 9 special-category numeric k threshold (uses runtime fallback `special_category_k=10` until an explicit official numeric table is published) and ONS health statistics PDF working-paper rules.
 - Singapore l-diversity and t-closeness numeric bounds (explicitly outside the scope of PDPC Guide to Basic Anonymisation, Annex C footnote 11) and sector-specific MOH NEHR / HCSA statistical disclosure thresholds.
 - Netherlands CBS 10th-decile population threshold (`>= 100` units), OLS regression `>= 10` degrees-of-freedom rule, Kaplan-Meier intermediate difference threshold (`>= 3`), and AP sector-specific retention rules outside statistical cell output.
+- Germany RDC internal enterprise dominance parameters (`n`-dominance / p%-rule shares explicitly not published under RDC Section 3.1.3 to prevent reverse calculation), higher quantile segment thresholds (`N >= 12` quartiles, `N >= 30` deciles, `N >= 60` semi-deciles, `N >= 300` percentiles under RDC Section 3.2.2), and secondary cross-tabular cell blocking across overlapping subgroup tables (RDC Section 3.2.4).
 
 ## Quickstart
 
@@ -62,6 +64,8 @@ pytest -v
 Singapore PDPC fixed evaluation suite (`pytest -v tests/test_privacy_sg.py`): `3/13` before adding `data/packs/sg/rules.json` -> `13/13` after.
 
 Netherlands CBS & AP fixed evaluation suite (`pytest -v tests/test_privacy_nl.py`): `3/13` before adding `data/packs/nl/rules.json` -> `13/13` after.
+
+Germany RDC & BDSG fixed evaluation suite (`pytest -v tests/test_privacy_de.py`): `3/13` before adding `data/packs/de/rules.json` -> `13/13` after.
 
 ## How it stays current
 
