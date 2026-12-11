@@ -1,0 +1,47 @@
+{
+  "country": "de",
+  "name": "Germany",
+  "checked_on": "2026-12-11",
+  "rules": [
+    {
+      "id": "de-rdc-min-cases",
+      "metric": "k_anonymity",
+      "threshold": 3,
+      "source_url": "https://www.forschungsdatenzentrum.de/sites/default/files/RDC_regulations-microdata_2022.pdf",
+      "checked_on": "2026-12-11",
+      "description": "RDC Regulations on the analysis of microdata (Jan 2022, Section 3.1.1 & BStatG Section 16): a value is kept confidential if only 1 or 2 cases contribute to it; at least 3 cases must contribute to any table cell or released statistic."
+    },
+    {
+      "id": "de-rdc-median-quantile-min-cases",
+      "metric": "special_category_k",
+      "threshold": 6,
+      "source_url": "https://www.forschungsdatenzentrum.de/sites/default/files/RDC_regulations-microdata_2022.pdf",
+      "checked_on": "2026-12-11",
+      "description": "RDC Regulations on the analysis of microdata (Jan 2022, Section 3.2.2 Quantiles worked example): every quantile segment must contain at least 3 cases, requiring N >= 6 for median (50%-quantile) releases."
+    },
+    {
+      "id": "de-rdc-marginal-value-min-diff",
+      "metric": "marginal_value_min_diff",
+      "threshold": 2,
+      "source_url": "https://www.forschungsdatenzentrum.de/sites/default/files/RDC_regulations-microdata_2022.pdf",
+      "checked_on": "2026-12-11",
+      "description": "RDC Regulations on the analysis of microdata (Jan 2022, Section 3.1.2 worked example Region X n=25 vs 24/1): an inner table frequency must differ by at least 2 from its corresponding marginal total."
+    },
+    {
+      "id": "de-bdsg-dpo-automated-staff",
+      "metric": "dpo_staff_threshold",
+      "threshold": 20,
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html",
+      "checked_on": "2026-12-11",
+      "description": "German BDSG Section 38(1): controllers and processors must designate a Data Protection Officer when at least 20 persons are constantly engaged in automated processing of personal data (or whenever Art. 35 GDPR DPIA applies)."
+    },
+    {
+      "id": "de-bdsg-breach-notify-hours",
+      "metric": "breach_notification_hours",
+      "threshold": 72,
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__65.html",
+      "checked_on": "2026-12-11",
+      "description": "German BDSG Section 65(1): controllers must notify personal data breaches to the Bundesbeauftragte without undue delay and preferably within 72 hours unless unlikely to risk individuals' rights."
+    }
+  ]
+}

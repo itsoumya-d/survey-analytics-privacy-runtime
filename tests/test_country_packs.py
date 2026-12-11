@@ -54,8 +54,8 @@ def test_india_pack_rule_definitions_match_official_sources():
 
 def test_unknown_country_raises_clear_error():
     with pytest.raises(ValueError) as exc:
-        PrivacyEnforcer(country="de")
-    assert "Unknown country pack: 'de'" in str(exc.value)
+        PrivacyEnforcer(country="zz")
+    assert "Unknown country pack: 'zz'" in str(exc.value)
 
 def test_empty_or_whitespace_country_raises_value_error():
     with pytest.raises(ValueError) as exc1:
