@@ -158,5 +158,16 @@ Measured before/after on the 10-cohort batch (`pytest -v tests/test_verify_repai
 ### Limits
 - Applies deterministic formatting, missing-default, and numeric-bounds repairs locally without altering `respondent_count`, `is_anonymized`, or raw response rows or dispatching external alerts.
 
+## Compliance ODS -> CDM -> Mart Lineage & DQC Gate (`src/survey_runtime/compliance_lineage.py`)
+
+After this, data engineering teams can enforce row-count, duplicate-key, watermark monotonicity, jurisdiction-match, and country k-anonymity DQC gates across `ODS -> CDM -> Mart` (`TMS`, `KYC`, `CMS`, `REG_REPORT`) flows before committing downstream with immutable SHA-256 lineage digests (`python3 -m src.survey_runtime.compliance_lineage`).
+
+Measured on the 12-case compliance pipeline benchmark (`pytest -v tests/test_compliance_lineage.py` -> `7/7` passing):
+- Unguarded ODS pass-through baseline: **`4 / 12` (`0.3333`)**
+- Guarded `run_compliance_pipeline`: **`12 / 12` (`1.0000`)**
+
+### Lineage Gate Limits
+- Evaluates deterministic `OdsIngestionBatch` payloads and synchronous `mart_writer` callbacks in memory without orchestrating remote Spark/Flink clusters or live ClickHouse DDL migrations.
+
 
 
