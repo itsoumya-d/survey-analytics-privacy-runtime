@@ -46,6 +46,16 @@ from src.survey_runtime.verify_repair import (
     verify_and_repair_loop,
     verify_cohort_output,
 )
+from src.survey_runtime.compliance_lineage import (
+    ALLOWED_MARTS,
+    ComplianceLineageError,
+    LineageEvalSummary,
+    MartLineageReceipt,
+    OdsIngestionBatch,
+    OdsRecord,
+    run_compliance_pipeline,
+    run_lineage_eval_benchmark,
+)
 
 __all__ = [
     "PrivacyEnforcer",
@@ -88,4 +98,12 @@ __all__ = [
     "verify_and_repair_batch",
     "verify_and_repair_loop",
     "verify_cohort_output",
+    "ALLOWED_MARTS",
+    "ComplianceLineageError",
+    "LineageEvalSummary",
+    "MartLineageReceipt",
+    "OdsIngestionBatch",
+    "OdsRecord",
+    "run_compliance_pipeline",
+    "run_lineage_eval_benchmark",
 ]
