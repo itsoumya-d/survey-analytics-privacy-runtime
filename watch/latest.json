@@ -56,7 +56,7 @@
       "hash": "",
       "last_changed": "2026-11-30",
       "last_checked": "2026-12-16",
-      "status": "error: HTTP Error 404: Not Found"
+      "status": "error: HTTP Error 500: Internal Server Error"
     },
     "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/more-guidance/de-identification-and-the-privacy-act": {
       "country": "au",
