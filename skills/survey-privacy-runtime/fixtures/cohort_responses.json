@@ -1,0 +1,24 @@
+{
+  "country": "sg",
+  "cohorts": [
+    {
+      "survey_id": "pulse-2026-q4",
+      "demographics": {"team": "Platform", "region": "SG"},
+      "responses": [
+        {"response_id": "r-1", "scores": {"engagement": 4.5, "clarity": 4.2}},
+        {"response_id": "r-2", "scores": {"engagement": 4.0, "clarity": 4.4}},
+        {"response_id": "r-3", "scores": {"engagement": 4.8, "clarity": 4.6}},
+        {"response_id": "r-4", "scores": {"engagement": 4.2, "clarity": 4.1}},
+        {"response_id": "r-5", "scores": {"engagement": 4.6, "clarity": 4.7}}
+      ]
+    },
+    {
+      "survey_id": "pulse-2026-q4",
+      "demographics": {"team": "Infra-Small", "region": "SG"},
+      "responses": [
+        {"response_id": "r-6", "scores": {"engagement": 3.5, "clarity": 3.8}},
+        {"response_id": "r-7", "scores": {"engagement": 3.9, "clarity": 4.0}}
+      ]
+    }
+  ]
+}
