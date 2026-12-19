@@ -169,5 +169,17 @@ Measured on the 12-case compliance pipeline benchmark (`pytest -v tests/test_com
 ### Lineage Gate Limits
 - Evaluates deterministic `OdsIngestionBatch` payloads and synchronous `mart_writer` callbacks in memory without orchestrating remote Spark/Flink clusters or live ClickHouse DDL migrations.
 
+## Use it from an agent
+
+Install in Claude Code, Codex, or Cursor:
+```bash
+mkdir -p ~/.agents/skills && cp -R skills/survey-privacy-runtime ~/.agents/skills/
+python3 -m pip install pytest
+PYTHONPATH=. pytest -v tests/test_agent_skill.py
+```
+First prompt to give: *"Follow `skills/survey-privacy-runtime/SKILL.md` to check Singapore pack freshness, enforce k-anonymity on the fixture cohorts, run verify-repair and lineage checks, and stop before writing any file without `--approve`."*
+
+Measured end-to-end across all 6 workflow steps (`pytest -v tests/test_agent_skill.py`): `0 / 6` unguided workflow steps -> `6 / 6` fixture & approval-gate steps passing (`6 / 6` tests passing). Limits: executes deterministic local fixture evaluations without contacting live survey databases or external ClickHouse servers.
+
 
 
