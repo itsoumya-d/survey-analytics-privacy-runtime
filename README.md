@@ -199,5 +199,7 @@ Outputs `results/privacy_benchmark.json` (`pytest -v tests/test_privacy_benchmar
 ### Benchmark Limits
 - Covers cohort disclosure (`k_anonymity`, `special_category_k`, `internal_sharing_k`, `cell_suppression`, `outlier_record_suppression`) locally against static fixtures in memory; non-cohort organizational rules (`13 / 32`, such as DPO staff counts, log retention periods, and breach-notification windows) are inventoried per `source_url` in `results/privacy_benchmark.json` and require external operational telemetry.
 
+## Paired with `cloud-workspace-preflight`
 
-
+Together, `cloud-workspace-preflight` and `survey-analytics-privacy-runtime` audit cloud AI/data workspace manifests for both infrastructure security (`audit_workspace`) and jurisdiction privacy-runtime compliance (`k_anonymity`, `log_retention_days`, `minor_age_years`, plus optional `watch/latest.json` freshness) (`7/12` infra-only -> `12/12` combined across the 12-case fixture).
+Run: `python3 ../cloud-workspace-preflight/integrations/survey-analytics-privacy-runtime/run_example.py --eval --runtime-dir .`
