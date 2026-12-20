@@ -203,3 +203,8 @@ Outputs `results/privacy_benchmark.json` (`pytest -v tests/test_privacy_benchmar
 
 Together, `cloud-workspace-preflight` and `survey-analytics-privacy-runtime` audit cloud AI/data workspace manifests for both infrastructure security (`audit_workspace`) and jurisdiction privacy-runtime compliance (`k_anonymity`, `log_retention_days`, `minor_age_years`, plus optional `watch/latest.json` freshness) (`7/12` infra-only -> `12/12` combined across the 12-case fixture).
 Run: `python3 ../cloud-workspace-preflight/integrations/survey-analytics-privacy-runtime/run_example.py --eval --runtime-dir .`
+
+## Paired with `llm-control-plane`
+
+Together, `llm-control-plane` and `survey-analytics-privacy-runtime` gate LLM evaluation batches on both quality score thresholds and jurisdiction privacy-runtime rules (`k_anonymity`, `log_retention_days`, `minor_age_years`, plus optional `watch/latest.json` freshness) (`7/12` score-only -> `12/12` privacy-gated across 12 cases).
+Run: `python3 ../llm-control-plane/integrations/survey-analytics-privacy-runtime/run_example.py --eval --runtime-dir .`
