@@ -56,6 +56,17 @@ from src.survey_runtime.compliance_lineage import (
     run_compliance_pipeline,
     run_lineage_eval_benchmark,
 )
+from src.survey_runtime.primary_care_analytics import (
+    CohortCellSummary,
+    DataRequestReceipt,
+    EquityGapMetric,
+    PopulationHealthReport,
+    PrimaryCareAnalyticsError,
+    PrimaryCareCohortRecord,
+    aggregate_population_health_cohorts,
+    evaluate_external_data_request,
+    score_equity_target_gaps,
+)
 
 __all__ = [
     "PrivacyEnforcer",
@@ -106,4 +117,13 @@ __all__ = [
     "OdsRecord",
     "run_compliance_pipeline",
     "run_lineage_eval_benchmark",
+    "CohortCellSummary",
+    "DataRequestReceipt",
+    "EquityGapMetric",
+    "PopulationHealthReport",
+    "PrimaryCareAnalyticsError",
+    "PrimaryCareCohortRecord",
+    "aggregate_population_health_cohorts",
+    "evaluate_external_data_request",
+    "score_equity_target_gaps",
 ]
