@@ -1,0 +1,387 @@
+{
+  "controls_total": 32,
+  "baseline_controls_checked": 5,
+  "enforcer_controls_checked": 19,
+  "cases_total": 18,
+  "baseline_passed": 8,
+  "enforcer_passed": 18,
+  "iterations": 1000,
+  "p95_ms": 0.0021,
+  "cohorts_per_sec": 468320.0,
+  "per_country": [
+    {
+      "country": "au",
+      "pack_date": "unknown",
+      "rule_count": 3,
+      "auto_enforced": 3,
+      "rules": [
+        {
+          "id": "au-oaic-k-anonymity",
+          "metric": "k_anonymity",
+          "threshold": 5,
+          "source_url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/more-guidance/de-identification-and-the-privacy-act"
+        },
+        {
+          "id": "au-abs-cell-suppression",
+          "metric": "cell_suppression",
+          "threshold": 5,
+          "source_url": "https://www.abs.gov.au/about/data-services/data-confidentiality-guide"
+        },
+        {
+          "id": "au-oaic-health-sensitive-category",
+          "metric": "special_category_k",
+          "threshold": 10,
+          "source_url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/health-service-providers"
+        }
+      ]
+    },
+    {
+      "country": "de",
+      "pack_date": "2026-12-11",
+      "rule_count": 5,
+      "auto_enforced": 2,
+      "rules": [
+        {
+          "id": "de-rdc-min-cases",
+          "metric": "k_anonymity",
+          "threshold": 3,
+          "source_url": "https://www.forschungsdatenzentrum.de/sites/default/files/RDC_regulations-microdata_2022.pdf"
+        },
+        {
+          "id": "de-rdc-median-quantile-min-cases",
+          "metric": "special_category_k",
+          "threshold": 6,
+          "source_url": "https://www.forschungsdatenzentrum.de/sites/default/files/RDC_regulations-microdata_2022.pdf"
+        },
+        {
+          "id": "de-rdc-marginal-value-min-diff",
+          "metric": "marginal_value_min_diff",
+          "threshold": 2,
+          "source_url": "https://www.forschungsdatenzentrum.de/sites/default/files/RDC_regulations-microdata_2022.pdf"
+        },
+        {
+          "id": "de-bdsg-dpo-automated-staff",
+          "metric": "dpo_staff_threshold",
+          "threshold": 20,
+          "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html"
+        },
+        {
+          "id": "de-bdsg-breach-notify-hours",
+          "metric": "breach_notification_hours",
+          "threshold": 72,
+          "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__65.html"
+        }
+      ]
+    },
+    {
+      "country": "gb",
+      "pack_date": "2026-12-03",
+      "rule_count": 3,
+      "auto_enforced": 2,
+      "rules": [
+        {
+          "id": "gb-ico-k-anonymity",
+          "metric": "k_anonymity",
+          "threshold": 5,
+          "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/case-studies-on-pseudonymisation-and-anonymisation-techniques/case-study-pseudonymising-employee-data-for-recruitment-analytics/"
+        },
+        {
+          "id": "gb-ons-cell-suppression",
+          "metric": "cell_suppression",
+          "threshold": 5,
+          "source_url": "https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/disclosurecontrol/policyonprotectingconfidentialityintablesofbirthanddeathstatistics"
+        },
+        {
+          "id": "gb-ons-open-sample-max-pct",
+          "metric": "open_microdata_sample_max_pct",
+          "threshold": 10,
+          "source_url": "https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/disclosurecontrol/policyforsocialsurveymicrodata"
+        }
+      ]
+    },
+    {
+      "country": "ie",
+      "pack_date": "unknown",
+      "rule_count": 3,
+      "auto_enforced": 3,
+      "rules": [
+        {
+          "id": "ie-dpc-k-anonymity",
+          "metric": "k_anonymity",
+          "threshold": 5,
+          "source_url": "https://www.dataprotection.ie/en/guidance-landing/anonymisation-and-pseudonymisation"
+        },
+        {
+          "id": "ie-cso-cell-suppression",
+          "metric": "cell_suppression",
+          "threshold": 5,
+          "source_url": "https://www.cso.ie/en/aboutus/organisationandmethodology/statisticalmethodology/statisticaldisclosurecontrol/"
+        },
+        {
+          "id": "ie-wrc-special-category",
+          "metric": "special_category_k",
+          "threshold": 10,
+          "source_url": "https://www.workplacerelations.ie/en/guidance/data-protection-in-the-workplace/"
+        }
+      ]
+    },
+    {
+      "country": "in",
+      "pack_date": "unknown",
+      "rule_count": 3,
+      "auto_enforced": 1,
+      "rules": [
+        {
+          "id": "in-abdm-k-anonymity",
+          "metric": "k_anonymity",
+          "threshold": 10,
+          "source_url": "https://abdm.gov.in/home/ndhm_policy"
+        },
+        {
+          "id": "in-dpdp-minor-age-threshold",
+          "metric": "minor_age_years",
+          "threshold": 18.0,
+          "source_url": "https://www.meity.gov.in/content/digital-personal-data-protection-act-2023"
+        },
+        {
+          "id": "in-cert-log-retention-days",
+          "metric": "log_retention_days",
+          "threshold": 180.0,
+          "source_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"
+        }
+      ]
+    },
+    {
+      "country": "nl",
+      "pack_date": "2026-12-06",
+      "rule_count": 5,
+      "auto_enforced": 2,
+      "rules": [
+        {
+          "id": "nl-cbs-min-cell-observations",
+          "metric": "k_anonymity",
+          "threshold": 10,
+          "source_url": "https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf"
+        },
+        {
+          "id": "nl-cbs-median-special-category-k",
+          "metric": "special_category_k",
+          "threshold": 20,
+          "source_url": "https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf"
+        },
+        {
+          "id": "nl-cbs-group-disclosure-max-pct",
+          "metric": "group_disclosure_max_pct",
+          "threshold": 90,
+          "source_url": "https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf"
+        },
+        {
+          "id": "nl-cbs-dominance-max-share-pct",
+          "metric": "dominance_max_contributor_pct",
+          "threshold": 50,
+          "source_url": "https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf"
+        },
+        {
+          "id": "nl-ap-gdpr-breach-notify-hours",
+          "metric": "breach_notification_hours",
+          "threshold": 72,
+          "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/this-is-how-you-report-a-data-breach"
+        }
+      ]
+    },
+    {
+      "country": "nz",
+      "pack_date": "2026-12-02",
+      "rule_count": 4,
+      "auto_enforced": 2,
+      "rules": [
+        {
+          "id": "nz-statsnz-cell-suppression-under-6",
+          "metric": "k_anonymity",
+          "threshold": 6,
+          "source_url": "https://www.stats.govt.nz/assets/Methods/Microdata-Output-Guide-2020-v5-Sept22update.pdf"
+        },
+        {
+          "id": "nz-statsnz-median-quantile-k10",
+          "metric": "special_category_k",
+          "threshold": 10,
+          "source_url": "https://www.stats.govt.nz/assets/Methods/Microdata-Output-Guide-2020-v5-Sept22update.pdf"
+        },
+        {
+          "id": "nz-statsnz-social-magnitude-k20",
+          "metric": "social_magnitude_k",
+          "threshold": 20,
+          "source_url": "https://www.stats.govt.nz/assets/Methods/Microdata-Output-Guide-2020-v5-Sept22update.pdf"
+        },
+        {
+          "id": "nz-statsnz-survey-retention-months",
+          "metric": "min_retention_months",
+          "threshold": 12,
+          "source_url": "https://www.stats.govt.nz/help-with-surveys/privacy-security-and-confidentiality-of-survey-data/"
+        }
+      ]
+    },
+    {
+      "country": "sg",
+      "pack_date": "2026-12-04",
+      "rule_count": 5,
+      "auto_enforced": 3,
+      "rules": [
+        {
+          "id": "sg-pdpc-external-k-anonymity",
+          "metric": "k_anonymity",
+          "threshold": 5,
+          "source_url": "https://www.pdpc.gov.sg/assets/d1fbaa47-1471-4208-bfad-9f4bf33453ad"
+        },
+        {
+          "id": "sg-pdpc-internal-k-anonymity",
+          "metric": "internal_sharing_k",
+          "threshold": 3,
+          "source_url": "https://www.pdpc.gov.sg/assets/d1fbaa47-1471-4208-bfad-9f4bf33453ad"
+        },
+        {
+          "id": "sg-pdpc-basic-anon-k5-suppression",
+          "metric": "outlier_record_suppression",
+          "threshold": 5,
+          "source_url": "https://www.pdpc.gov.sg/assets/f339d33f-63b9-4d92-bbe5-36b92a6e85e1"
+        },
+        {
+          "id": "sg-pdpa-breach-significant-scale",
+          "metric": "notifiable_breach_individuals",
+          "threshold": 500,
+          "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach"
+        },
+        {
+          "id": "sg-pdpa-breach-notify-days",
+          "metric": "breach_notification_days",
+          "threshold": 3,
+          "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach"
+        }
+      ]
+    },
+    {
+      "country": "us",
+      "pack_date": "unknown",
+      "rule_count": 1,
+      "auto_enforced": 1,
+      "rules": [
+        {
+          "id": "us-hipaa-k-anonymity",
+          "metric": "k_anonymity",
+          "threshold": 5,
+          "source_url": "https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html"
+        }
+      ]
+    }
+  ],
+  "case_results": [
+    {
+      "case_id": "us_k4_external",
+      "country": "us",
+      "baseline_passed": true,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "us_k5_external",
+      "country": "us",
+      "baseline_passed": true,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "au_k9_special",
+      "country": "au",
+      "baseline_passed": false,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "au_k10_special",
+      "country": "au",
+      "baseline_passed": true,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "ie_k9_special",
+      "country": "ie",
+      "baseline_passed": false,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "gb_k5_external",
+      "country": "gb",
+      "baseline_passed": true,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "in_k9_external",
+      "country": "in",
+      "baseline_passed": false,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "in_k10_external",
+      "country": "in",
+      "baseline_passed": true,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "nz_k5_external",
+      "country": "nz",
+      "baseline_passed": false,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "nz_k6_external",
+      "country": "nz",
+      "baseline_passed": true,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "sg_k3_internal",
+      "country": "sg",
+      "baseline_passed": false,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "sg_k4_external",
+      "country": "sg",
+      "baseline_passed": true,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "nl_k15_special",
+      "country": "nl",
+      "baseline_passed": false,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "nl_k20_special",
+      "country": "nl",
+      "baseline_passed": true,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "de_k3_external",
+      "country": "de",
+      "baseline_passed": false,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "de_k5_special",
+      "country": "de",
+      "baseline_passed": false,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "invalid_sharing_scope_error",
+      "country": "sg",
+      "baseline_passed": false,
+      "enforcer_passed": true
+    },
+    {
+      "case_id": "invalid_k_threshold_error",
+      "country": "us",
+      "baseline_passed": false,
+      "enforcer_passed": true
+    }
+  ]
+}

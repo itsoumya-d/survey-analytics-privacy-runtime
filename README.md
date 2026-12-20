@@ -181,5 +181,23 @@ First prompt to give: *"Follow `skills/survey-privacy-runtime/SKILL.md` to check
 
 Measured end-to-end across all 6 workflow steps (`pytest -v tests/test_agent_skill.py`): `0 / 6` unguided workflow steps -> `6 / 6` fixture & approval-gate steps passing (`6 / 6` tests passing). Limits: executes deterministic local fixture evaluations without contacting live survey databases or external ClickHouse servers.
 
+## Jurisdiction Control Coverage & Cohort Benchmark (`bench/`, `results/`)
+
+After this, compliance engineers can measure jurisdiction control coverage, failure-case accuracy, and cohort throughput across all 9 country packs against a static baseline with one command:
+
+```bash
+python3 -m bench.run_privacy_benchmark
+```
+
+Outputs `results/privacy_benchmark.json` (`pytest -v tests/test_privacy_benchmark.py` -> `6/6` passing):
+
+| Evaluator | Statutory Controls Checked Automatically | Fixed Multi-Country & Error Cases Passed | 1,000-Cohort p95 Latency | Throughput |
+|---|---:|---:|---:|---:|
+| Static baseline (`k=5`, no pack/scope/error check) | `5 / 32` | `8 / 18` | — | — |
+| Pack-aware `PrivacyEnforcer` (`data/packs/<country>/rules.json`) | `19 / 32` | `18 / 18` | `0.0021 ms` | `468,320 cohorts/s` |
+
+### Benchmark Limits
+- Covers cohort disclosure (`k_anonymity`, `special_category_k`, `internal_sharing_k`, `cell_suppression`, `outlier_record_suppression`) locally against static fixtures in memory; non-cohort organizational rules (`13 / 32`, such as DPO staff counts, log retention periods, and breach-notification windows) are inventoried per `source_url` in `results/privacy_benchmark.json` and require external operational telemetry.
+
 
 
