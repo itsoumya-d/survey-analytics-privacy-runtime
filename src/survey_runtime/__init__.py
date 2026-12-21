@@ -76,6 +76,16 @@ from src.survey_runtime.poc_rag_gate import (
     compare_poc_adoption,
     evaluate_poc_candidate,
 )
+from src.survey_runtime.campaign_incrementality import (
+    CampaignExperimentSpec,
+    CampaignVerdict,
+    CohortArmSummary,
+    IncrementalityError,
+    IncrementalityResult,
+    check_sample_ratio_mismatch,
+    evaluate_campaign_did,
+    summarize_portfolio,
+)
 
 __all__ = [
     "PrivacyEnforcer",
@@ -142,4 +152,12 @@ __all__ = [
     "PocRetrievalChunk",
     "compare_poc_adoption",
     "evaluate_poc_candidate",
+    "CampaignExperimentSpec",
+    "CampaignVerdict",
+    "CohortArmSummary",
+    "IncrementalityError",
+    "IncrementalityResult",
+    "check_sample_ratio_mismatch",
+    "evaluate_campaign_did",
+    "summarize_portfolio",
 ]
