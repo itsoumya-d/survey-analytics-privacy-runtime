@@ -208,3 +208,13 @@ Run: `python3 ../cloud-workspace-preflight/integrations/survey-analytics-privacy
 
 Together, `llm-control-plane` and `survey-analytics-privacy-runtime` gate LLM evaluation batches on both quality score thresholds and jurisdiction privacy-runtime rules (`k_anonymity`, `log_retention_days`, `minor_age_years`, plus optional `watch/latest.json` freshness) (`7/12` score-only -> `12/12` privacy-gated across 12 cases).
 Run: `python3 ../llm-control-plane/integrations/survey-analytics-privacy-runtime/run_example.py --eval --runtime-dir .`
+
+## GenAI POC & RAG Adoption Evaluator (`src/survey_runtime/poc_rag_gate.py`)
+
+Evaluates candidate RAG POC configurations across jurisdiction k-anonymity suppression (`PrivacyEnforcer`), PII email/ID leak checks, `recall_at_k`, nearest-rank `p95_latency_ms`, and `mean_cost_usd` before adoption.
+
+```bash
+python3 -m src.survey_runtime.poc_rag_gate && pytest -v tests/test_poc_rag_gate.py
+```
+
+Measured across the 6-candidate fixture (`compare_poc_adoption`): recall-only naive baseline scores **4 / 6 (0.667)** -> privacy/latency/cost-gated evaluator scores **6 / 6 (1.000)** (`6 / 6` tests passing). Limits: evaluates injected retriever callbacks offline rather than dialing live vector clusters or hosted LLM endpoints.
