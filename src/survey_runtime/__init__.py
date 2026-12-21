@@ -67,6 +67,15 @@ from src.survey_runtime.primary_care_analytics import (
     evaluate_external_data_request,
     score_equity_target_gaps,
 )
+from src.survey_runtime.poc_rag_gate import (
+    PocAdoptionReport,
+    PocCandidateSpec,
+    PocEvalCase,
+    PocEvalError,
+    PocRetrievalChunk,
+    compare_poc_adoption,
+    evaluate_poc_candidate,
+)
 
 __all__ = [
     "PrivacyEnforcer",
@@ -126,4 +135,11 @@ __all__ = [
     "aggregate_population_health_cohorts",
     "evaluate_external_data_request",
     "score_equity_target_gaps",
+    "PocAdoptionReport",
+    "PocCandidateSpec",
+    "PocEvalCase",
+    "PocEvalError",
+    "PocRetrievalChunk",
+    "compare_poc_adoption",
+    "evaluate_poc_candidate",
 ]
