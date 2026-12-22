@@ -218,3 +218,16 @@ python3 -m src.survey_runtime.poc_rag_gate && pytest -v tests/test_poc_rag_gate.
 ```
 
 Measured across the 6-candidate fixture (`compare_poc_adoption`): recall-only naive baseline scores **4 / 6 (0.667)** -> privacy/latency/cost-gated evaluator scores **6 / 6 (1.000)** (`6 / 6` tests passing). Limits: evaluates injected retriever callbacks offline rather than dialing live vector clusters or hosted LLM endpoints.
+
+## AI-Assisted Workflow Release Gate (`src/survey_runtime/release_gate.py`)
+
+After this, engineers can gate AI-assisted workflow and integration changes through correctness, security, privacy k-anonymity (`PrivacyEnforcer`), PII/secret hygiene, diff/dependency budget, and docs/rollback readiness checks with one command:
+
+```bash
+python3 -m src.survey_runtime.release_gate && pytest -v tests/test_release_gate.py
+```
+
+Measured across the 10-candidate fixed suite (`run_release_gate_benchmark`): naive tests-only approval scores **4 / 10 (0.4000)** -> 7-control release gate scores **10 / 10 (1.0000)** (`8 / 8` unit & property tests passing). Each control records its `source_clause` and actionable `next_step`; `evaluate_release_batch(..., report_path=...)` writes a human-readable JSON evidence file.
+
+### Limits
+- Runs deterministic regex checks and optional injected `test_runner` callbacks locally without AST taint analysis, git hosting API integration, or external secret scanners.

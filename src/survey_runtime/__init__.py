@@ -86,6 +86,16 @@ from src.survey_runtime.campaign_incrementality import (
     evaluate_campaign_did,
     summarize_portfolio,
 )
+from src.survey_runtime.release_gate import (
+    ReleaseCandidate,
+    ReleaseCheckResult,
+    ReleaseGateError,
+    ReleasePolicy,
+    ReleaseVerdict,
+    evaluate_release_batch,
+    evaluate_release_candidate,
+    run_release_gate_benchmark,
+)
 
 __all__ = [
     "PrivacyEnforcer",
@@ -160,4 +170,12 @@ __all__ = [
     "check_sample_ratio_mismatch",
     "evaluate_campaign_did",
     "summarize_portfolio",
+    "ReleaseCandidate",
+    "ReleaseCheckResult",
+    "ReleaseGateError",
+    "ReleasePolicy",
+    "ReleaseVerdict",
+    "evaluate_release_batch",
+    "evaluate_release_candidate",
+    "run_release_gate_benchmark",
 ]
