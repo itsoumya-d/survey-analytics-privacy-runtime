@@ -96,6 +96,15 @@ from src.survey_runtime.release_gate import (
     evaluate_release_candidate,
     run_release_gate_benchmark,
 )
+from src.survey_runtime.stream_risk_pipeline import (
+    StreamDecision,
+    StreamPipelineError,
+    StreamPipelineReport,
+    StreamRiskPolicy,
+    load_and_run_stream_file,
+    run_stream_risk_benchmark,
+    run_stream_risk_pipeline,
+)
 
 __all__ = [
     "PrivacyEnforcer",
@@ -178,4 +187,11 @@ __all__ = [
     "evaluate_release_batch",
     "evaluate_release_candidate",
     "run_release_gate_benchmark",
+    "StreamDecision",
+    "StreamPipelineError",
+    "StreamPipelineReport",
+    "StreamRiskPolicy",
+    "load_and_run_stream_file",
+    "run_stream_risk_benchmark",
+    "run_stream_risk_pipeline",
 ]

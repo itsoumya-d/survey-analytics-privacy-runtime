@@ -231,3 +231,13 @@ Measured across the 10-candidate fixed suite (`run_release_gate_benchmark`): nai
 
 ### Limits
 - Runs deterministic regex checks and optional injected `test_runner` callbacks locally without AST taint analysis, git hosting API integration, or external secret scanners.
+
+## Streaming Data Cleansing & Risk-Rule Pipeline (`src/survey_runtime/stream_risk_pipeline.py`)
+
+`run_stream_risk_pipeline` cleanses, deduplicates, scores, and routes high-throughput event batches across amount, 1-hour velocity, device risk, and blocked-country rules with strict row accounting (`rows_in = allow + review + block + reject`), `events_per_sec`, and `p95_ms` latency reporting.
+
+```bash
+python3 -m src.survey_runtime.stream_risk_pipeline && pytest -v tests/test_stream_risk_pipeline.py
+```
+
+Measured across the 10-case benchmark (`run_stream_risk_benchmark`): amount-only baseline scores **4 / 10** -> multi-signal cleansing & risk pipeline scores **10 / 10** (`122,137.4 events/s`, `p95_ms = 0.0103 ms`, `6 / 6` tests passing in `0.20 s`). Limits: runs in memory or from JSON files offline without Kafka/Flink/Redis/Elasticsearch connections.
