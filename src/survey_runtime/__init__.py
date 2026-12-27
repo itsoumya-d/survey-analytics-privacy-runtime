@@ -105,6 +105,15 @@ from src.survey_runtime.stream_risk_pipeline import (
     run_stream_risk_benchmark,
     run_stream_risk_pipeline,
 )
+from src.survey_runtime.source_ingestion_gate import (
+    FORBIDDEN_PII_KEYS,
+    METRIC_SPECS,
+    IngestionBenchmarkSummary,
+    IngestionGateError,
+    IngestionReport,
+    run_ingestion_eval_benchmark,
+    validate_and_stage_batch,
+)
 
 __all__ = [
     "PrivacyEnforcer",
@@ -194,4 +203,11 @@ __all__ = [
     "load_and_run_stream_file",
     "run_stream_risk_benchmark",
     "run_stream_risk_pipeline",
+    "FORBIDDEN_PII_KEYS",
+    "METRIC_SPECS",
+    "IngestionBenchmarkSummary",
+    "IngestionGateError",
+    "IngestionReport",
+    "run_ingestion_eval_benchmark",
+    "validate_and_stage_batch",
 ]
