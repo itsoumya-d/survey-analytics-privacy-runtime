@@ -241,3 +241,13 @@ python3 -m src.survey_runtime.stream_risk_pipeline && pytest -v tests/test_strea
 ```
 
 Measured across the 10-case benchmark (`run_stream_risk_benchmark`): amount-only baseline scores **4 / 10** -> multi-signal cleansing & risk pipeline scores **10 / 10** (`122,137.4 events/s`, `p95_ms = 0.0103 ms`, `6 / 6` tests passing in `0.20 s`). Limits: runs in memory or from JSON files offline without Kafka/Flink/Redis/Elasticsearch connections.
+
+## Multi-Source Clinical Data Lake Ingestion Gate (`src/survey_runtime/source_ingestion_gate.py`)
+
+`validate_and_stage_batch` validates synthetic, de-identified multi-source clinical records before staging: explicit units (`g/dL`, `kg`, `mmHg`, `bpm`, `years`), finite physiological bounds, timezone-aware ISO-8601 timestamps, forbidden PII-key refusal, opaque patient reference enforcement, `(source_id, record_id)` deduplication, SHA-256 manifest digesting, and injected sink error wrapping with row conservation (`rows_in = rows_accepted + rows_rejected + duplicates_dropped`).
+
+```bash
+python3 -m src.survey_runtime.source_ingestion_gate && pytest -v tests/test_source_ingestion_gate.py
+```
+
+Measured across the 12-case suite (`run_ingestion_eval_benchmark`, wrong/unit-less values refused): naive non-empty baseline refuses **0 / 8** -> gated ingestion refuses **8 / 8** (`clean_accepted = 4 / 4`, `8 / 8` unit & property tests passing). Limits: synthetic in-memory schema/unit gate only; does not execute Spark/Airflow/Snowflake jobs or handle real patient data.
