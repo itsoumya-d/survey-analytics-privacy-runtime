@@ -1,0 +1,138 @@
+{
+  "unit": "check_sample_ratio_mismatch",
+  "source": "src/survey_runtime/campaign_incrementality.py:check_sample_ratio_mismatch",
+  "cases": [
+    {
+      "name": "exact_50_50_split",
+      "args": [
+        500,
+        500,
+        0.5
+      ],
+      "expected": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "mild_imbalance_50_50",
+      "args": [
+        520,
+        480,
+        0.5
+      ],
+      "expected": [
+        1.6,
+        0.2059032107320683
+      ]
+    },
+    {
+      "name": "severe_srm_50_50",
+      "args": [
+        600,
+        400,
+        0.5
+      ],
+      "expected": [
+        40.0,
+        2.5396285894708603e-10
+      ]
+    },
+    {
+      "name": "unequal_allocation_70_30",
+      "args": [
+        705,
+        295,
+        0.7
+      ],
+      "expected": [
+        0.11904761904762093,
+        0.7300697275800402
+      ]
+    },
+    {
+      "name": "small_holdout_10_90",
+      "args": [
+        115,
+        885,
+        0.1
+      ],
+      "expected": [
+        2.5,
+        0.11384629800665803
+      ]
+    },
+    {
+      "name": "small_sample_split",
+      "args": [
+        12,
+        8,
+        0.5
+      ],
+      "expected": [
+        0.8,
+        0.37109336952269756
+      ]
+    },
+    {
+      "name": "zero_treatment_users",
+      "args": [
+        0,
+        100,
+        0.5
+      ],
+      "error": "IncrementalityError"
+    },
+    {
+      "name": "negative_control_users",
+      "args": [
+        100,
+        -5,
+        0.5
+      ],
+      "error": "IncrementalityError"
+    },
+    {
+      "name": "limit_extreme_skew",
+      "args": [
+        9900,
+        100,
+        0.5
+      ],
+      "expected": [
+        9604.0,
+        0.0
+      ]
+    },
+    {
+      "name": "limit_tiny_valid_counts",
+      "args": [
+        1,
+        1,
+        0.5
+      ],
+      "expected": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "invalid_share_zero",
+      "args": [
+        50,
+        50,
+        0.0
+      ],
+      "error": "IncrementalityError"
+    },
+    {
+      "name": "invalid_share_one",
+      "args": [
+        50,
+        50,
+        1.0
+      ],
+      "error": "IncrementalityError"
+    }
+  ]
+}

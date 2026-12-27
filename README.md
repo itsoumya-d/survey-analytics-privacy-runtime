@@ -251,3 +251,13 @@ python3 -m src.survey_runtime.source_ingestion_gate && pytest -v tests/test_sour
 ```
 
 Measured across the 12-case suite (`run_ingestion_eval_benchmark`, wrong/unit-less values refused): naive non-empty baseline refuses **0 / 8** -> gated ingestion refuses **8 / 8** (`clean_accepted = 4 / 4`, `8 / 8` unit & property tests passing). Limits: synthetic in-memory schema/unit gate only; does not execute Spark/Airflow/Snowflake jobs or handle real patient data.
+
+## Native core (Rust)
+
+`rust/check_sample_ratio_mismatch` is the Rust version of `check_sample_ratio_mismatch` in `src/survey_runtime/campaign_incrementality.py`. It computes the 1-df Pearson chi-square statistic and p-value for experiment sample ratio mismatch checks using safe standard-library Rust.
+
+Why native: It runs without a Python runtime, forbids `unsafe` code, and turns invalid counts, shares, and integer overflows into typed `Result` errors.
+
+Run its tests: `cd rust && cargo test --all`
+
+Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/check_sample_ratio_mismatch.json`, which `scripts/native_fixtures.py` writes by running the original.
