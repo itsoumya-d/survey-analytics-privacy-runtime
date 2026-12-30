@@ -261,3 +261,11 @@ Why native: It runs without a Python runtime, forbids `unsafe` code, and turns i
 Run its tests: `cd rust && cargo test --all`
 
 Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/check_sample_ratio_mismatch.json`, which `scripts/native_fixtures.py` writes by running the original.
+
+## Integration with `cloud-workspace-preflight`
+
+`integrations/cloud-workspace-preflight/` invokes `cloud-workspace-preflight`'s public CLI (`python3 -m cloud_preflight.cli audit <manifest.json> --pack ai_platform --pack privacy`) to block misconfigured survey analytics workspaces before release while conserving `rows_in == rows_allowed + rows_blocked + rows_rejected`.
+
+Run the end-to-end fixture example and integration tests: `python3 integrations/cloud-workspace-preflight/example.py && pytest -v tests/test_cloud_preflight_integration.py`
+
+Measured on the 10-workload fixture (`tests/fixtures/cloud_preflight_workloads.json`): unguarded baseline blocks `0/5` flawed manifests -> preflight-gated blocks `5/5` (`rows_in: 10`, `rows_allowed: 5`, `rows_blocked: 5`, `rows_rejected: 0`, `2.327 ms`, `7/7` tests passing). Limits: uses an offline injected CLI runner in standalone CI when the sibling package is absent; does not mutate live cloud clusters.

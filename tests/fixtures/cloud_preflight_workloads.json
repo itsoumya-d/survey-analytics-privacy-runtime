@@ -1,0 +1,14 @@
+{
+  "workloads": [
+    {"id": "wl-sg-ok-1", "jurisdiction": "sg", "expected_allowed": true, "manifest": {"public_ingress": false, "llm_proxy_auth": true, "pii_redaction": true, "encrypted_storage": true}},
+    {"id": "wl-sg-ok-2", "jurisdiction": "sg", "expected_allowed": true, "manifest": {"public_ingress": false, "llm_proxy_auth": true, "pii_redaction": true, "encrypted_storage": true}},
+    {"id": "wl-nl-ok-1", "jurisdiction": "nl", "expected_allowed": true, "manifest": {"public_ingress": false, "llm_proxy_auth": true, "pii_redaction": true, "encrypted_storage": true}},
+    {"id": "wl-gb-ok-1", "jurisdiction": "gb", "expected_allowed": true, "manifest": {"public_ingress": false, "llm_proxy_auth": true, "pii_redaction": true, "encrypted_storage": true}},
+    {"id": "wl-us-ok-1", "jurisdiction": "us", "expected_allowed": true, "manifest": {"public_ingress": false, "llm_proxy_auth": true, "pii_redaction": true, "encrypted_storage": true}},
+    {"id": "wl-sg-bad-ingress", "jurisdiction": "sg", "expected_allowed": false, "manifest": {"public_ingress": true, "llm_proxy_auth": true, "pii_redaction": true, "encrypted_storage": true}},
+    {"id": "wl-nl-bad-auth", "jurisdiction": "nl", "expected_allowed": false, "manifest": {"public_ingress": false, "llm_proxy_auth": false, "pii_redaction": true, "encrypted_storage": true}},
+    {"id": "wl-gb-bad-pii", "jurisdiction": "gb", "expected_allowed": false, "manifest": {"public_ingress": false, "llm_proxy_auth": true, "pii_redaction": false, "encrypted_storage": true}},
+    {"id": "wl-us-bad-crypto", "jurisdiction": "us", "expected_allowed": false, "manifest": {"public_ingress": false, "llm_proxy_auth": true, "pii_redaction": true, "encrypted_storage": false}},
+    {"id": "wl-sg-bad-multi", "jurisdiction": "sg", "expected_allowed": false, "manifest": {"public_ingress": true, "llm_proxy_auth": false, "pii_redaction": false, "encrypted_storage": false}}
+  ]
+}
