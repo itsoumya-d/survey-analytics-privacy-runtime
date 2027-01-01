@@ -114,6 +114,17 @@ from src.survey_runtime.source_ingestion_gate import (
     run_ingestion_eval_benchmark,
     validate_and_stage_batch,
 )
+from src.survey_runtime.support_queue_triage import (
+    ALLOWED_REGIONS,
+    SupportQueueBenchmark,
+    SupportQueueReport,
+    SupportTicket,
+    SupportTriageError,
+    TriagedTicket,
+    redact_diagnostic_text,
+    run_support_triage_benchmark,
+    triage_support_queue,
+)
 
 __all__ = [
     "PrivacyEnforcer",
@@ -210,4 +221,13 @@ __all__ = [
     "IngestionReport",
     "run_ingestion_eval_benchmark",
     "validate_and_stage_batch",
+    "ALLOWED_REGIONS",
+    "SupportQueueBenchmark",
+    "SupportQueueReport",
+    "SupportTicket",
+    "SupportTriageError",
+    "TriagedTicket",
+    "redact_diagnostic_text",
+    "run_support_triage_benchmark",
+    "triage_support_queue",
 ]
