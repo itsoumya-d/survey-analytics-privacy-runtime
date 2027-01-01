@@ -286,3 +286,13 @@ Parity: the Rust code and the original give the same answer on all 12 cases of `
 Run the end-to-end fixture example and integration tests: `python3 integrations/cloud-workspace-preflight/example.py && pytest -v tests/test_cloud_preflight_integration.py`
 
 Measured on the 10-workload fixture (`tests/fixtures/cloud_preflight_workloads.json`): unguarded baseline blocks `0/5` flawed manifests -> preflight-gated blocks `5/5` (`rows_in: 10`, `rows_allowed: 5`, `rows_blocked: 5`, `rows_rejected: 0`, `2.327 ms`, `7/7` tests passing). Limits: uses an offline injected CLI runner in standalone CI when the sibling package is absent; does not mutate live cloud clusters.
+
+## Regional Support Queue Triage & Root-Cause Router (`src/survey_runtime/support_queue_triage.py`)
+
+After this, support engineers can triage regional `EMEA`/`APAC`/`AMER` ticket queues with secret/email redaction, timezone-aware SLA breach detection, SHA-256 root-cause deduplication, fail-closed reproduction hooks, and PR/escalation routing with `python3 -m src.survey_runtime.support_queue_triage`.
+
+```bash
+python3 -m src.survey_runtime.support_queue_triage && pytest -v tests/test_support_queue_triage.py
+```
+
+Measured across the 12-case deterministic suite (`run_support_triage_benchmark`): keyword-only baseline **`4 / 12` (`0.3333`)** -> `triage_support_queue` **`12 / 12` (`1.0`)** (`6 / 6` pytest tests passing; `tickets_in == tickets_triaged + tickets_rejected`). Limits: runs synchronously in memory against ticket batches and an injectable `repro_runner` callback without calling external ticketing or git hosting APIs.
